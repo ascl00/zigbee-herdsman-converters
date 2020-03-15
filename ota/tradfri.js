@@ -10,7 +10,7 @@ const common = require('./common');
 async function getImageMeta(imageType) {
     const images = (await axios.get(url)).data;
     const image = images.find((i) => i.fw_image_type === imageType);
-    assert(image !== null, `No image available for imageType '${imageType}'`);
+    assert(image !== undefined, `No image available for imageType '${imageType}'`);
     return {
         fileVersion: (image.fw_file_version_MSB << 16) | image.fw_file_version_LSB,
         fileSize: image.fw_filesize,
